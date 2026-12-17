@@ -41,6 +41,10 @@ config.json
 # --- Dev harness pages (kept out of shipped web assets) ---
 web/__*.html
 
+# --- Runtime uploads (photos/avatars created by the running app) ---
+web/uploads/
+web/uploads.*/
+
 # --- Editor / OS noise ---
 .vscode/
 .idea/
