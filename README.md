@@ -1,3 +1,5 @@
+<p align="center"><img src="web/logo.png" alt="Weavewise logo" width="150"></p>
+
 # 🧵 Weavewise — Textile Intelligence & Dead-Stock Elimination
 
 *Prepared by Neel Augustine*
