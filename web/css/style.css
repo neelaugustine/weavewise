@@ -1917,6 +1917,9 @@ html[data-theme="dark"] .tpl-card.sel{border-color:#fff;box-shadow:0 0 0 2px rgb
 .inv-filters label{margin:0}
 @media print{.bc-sheet{gap:4mm}}
 
+/* Dashboard fills the full screen width (other pages keep the 1280px measure) */
+body.dash-fill #main{max-width:none}
+
 /* AI Design Studio: reference media dropzone + previews */
 .sd-dropzone{border:1.5px dashed var(--line);border-radius:14px;padding:12px;margin-bottom:12px;transition:border-color .15s,background .15s}
 .sd-dropzone.drag{border-color:#000;background:var(--card-soft)}

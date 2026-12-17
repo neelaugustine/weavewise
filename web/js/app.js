@@ -757,6 +757,7 @@
     if (crumb) crumb.innerHTML =
       `Weavewise <span class="crumb-sep">›</span> ${WW.esc(groupForRoute(route))} <span class="crumb-sep">›</span> <b>${WW.esc(t[0])}</b>`;
     $("#pageTitle").textContent = t[0];
+    document.body.classList.toggle("dash-fill", route === "dashboard");
     $("#pageSub").textContent = t[1];
     $("#topbarBadges").innerHTML =
       WW.badge(WW.user.org_name, "teal") + WW.badge(WW.user.permissions.role_label, "grey") +
