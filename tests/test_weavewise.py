@@ -1122,7 +1122,11 @@ class WeavewiseTest(unittest.TestCase):
         from weavewise.server import start_discovery
         thread = start_discovery(lambda: 18765, port=18768)
         self.assertIsNotNone(thread)
-        found = _client.discover_host(timeout=3.0, port=18768, targets=["127.0.0.1"])
+        found = None
+        for _attempt in range(3):  # UDP on loaded CI runners can drop a probe
+            found = _client.discover_host(timeout=3.0, port=18768, targets=["127.0.0.1"])
+            if found:
+                break
         self.assertIsNotNone(found)
         self.assertEqual(found["host"], "127.0.0.1")
         self.assertEqual(found["port"], 18765)
