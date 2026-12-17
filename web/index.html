@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weavewise — Textile Intelligence &amp; ERP</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ww_theme")||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="app-bg" aria-hidden="true"></div>
+<div id="app" class="hidden">
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><img src="/icon.png" alt="Weavewise"></div>
+      <div class="brand-text">
+        <div class="brand-name">WEAVEWISE</div>
+        <div class="brand-sub">Textile Intelligence Commons</div>
+      </div>
+      <button id="railBtn" class="rail-btn" type="button" title="Collapse sidebar to icons" aria-label="Toggle sidebar width">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+      </button>
+    </div>
+    <nav id="nav" aria-label="Primary"></nav>
+    <div class="side-note">
+      <strong>Privacy by design</strong>
+      <span>Retail prices, margins &amp; revenue stay in the retailer’s Confidential Vault. Manufacturers see aggregated demand only.</span>
+    </div>
+  </aside>
+  <main id="main">
+    <header id="topbar">
+      <button id="menuBtn" class="theme-btn menu-btn" type="button" title="Open menu" aria-label="Open navigation menu">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="topbar-title">
+        <div id="crumb" class="crumb">Weavewise</div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSub" class="muted"></p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <button id="quickPosBtn" class="btn primary quick-pos-btn" type="button" style="display:none" title="Quick shortcut to POS billing">🧾 New Bill</button>
+        <button id="cmdBtn" class="cmd-btn" type="button" title="Jump to any module or action (Ctrl+K)" aria-label="Search and quick navigation">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="cmd-btn-text">Jump to…</span><kbd>Ctrl K</kbd>
+        </button>
+        <div id="topbarBadges" class="badges"></div>
+        
+        
+      </div>
+    <button id="themeBtn" class="topbar-theme-switch" type="button" role="switch" aria-checked="false" title="Switch between light and dark mode" aria-label="Toggle dark mode">
+          <span class="lts-opt lts-light">☀️ Light</span><span class="lts-opt lts-dark">🌙 Dark</span>
+        </button>
+        <div class="avatar-wrap" id="avatarWrap">
+          <button id="avatarBtn" class="avatar-btn" type="button" aria-haspopup="menu" aria-expanded="false" title="My account" aria-label="My account menu">
+            <span id="avatarCircle" class="avatar-circle">?</span>
+          </button>
+          <div id="avatarMenu" class="avatar-menu hidden" role="menu" aria-label="Account menu">
+            <div class="am-head">
+              <span id="avCircleBig" class="avatar-circle big">?</span>
+              <div class="am-head-text">
+                <div id="avName" class="am-name">—</div>
+                <div id="avEmail" class="am-sub">—</div>
+                <div id="avMeta" class="am-sub">—</div>
+              </div>
+            </div>
+            <button type="button" class="am-item" id="avEditProfile" role="menuitem">✎&nbsp; Edit profile</button>
+            <button type="button" class="am-item" id="avChangePic" role="menuitem">🖼&nbsp; Add / change profile picture</button>
+            <button type="button" class="am-item hidden" id="avRemovePic" role="menuitem">Remove profile picture</button>
+            <a class="am-item" href="#settings" role="menuitem">⚙&nbsp; Business settings</a>
+            <a class="am-item" href="#users" role="menuitem">👥&nbsp; Users &amp; accounts</a>
+            <button type="button" class="am-item" id="avTheme" role="menuitem">🌗&nbsp; Toggle light / dark</button>
+            <div class="am-sep"></div>
+            <button type="button" class="am-item danger" id="avLogout" role="menuitem">⏻&nbsp; Log out</button>
+          </div>
+          <input type="file" id="avatarFile" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+      </header>
+    <section id="view" aria-live="polite"></section>
+  </main>
+</div>
+
+<div id="loginScreen">
+  <div class="login-bg" aria-hidden="true">
+    <span class="lb-orb lb1"></span><span class="lb-orb lb2"></span><span class="lb-orb lb3"></span>
+    <span class="lb-diamond"></span><span class="lb-ring"></span><span class="lb-dots"></span>
+  </div>
+  <button id="loginThemeBtn" class="login-theme-switch" type="button" role="switch" aria-checked="false"
+          aria-label="Toggle dark mode" title="Switch between light and dark mode">
+    <span class="lts-opt lts-light">☀️ Light</span><span class="lts-opt lts-dark">🌙 Dark</span>
+  </button>
+  <div class="login-focused">
+    <div class="login-brand">
+      <img class="login-logo-img" src="/logo.png" alt="Weavewise logo">
+      <p>Textile Intelligence &amp; Dead-Stock Elimination</p>
+    </div>
+  <div class="login-card">
+    <div class="tabs" role="tablist">
+      <button id="tabLogin" class="tab active" type="button">Log in</button>
+      <button id="tabRegister" class="tab" type="button">Create account</button>
+    </div>
+    <form id="loginForm">
+      <label>Email<input id="loginEmail" type="email" required autocomplete="username" placeholder="you@example.com"></label>
+      <label>Password<input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••"></label>
+      <button class="btn primary big" type="submit">Log in to Weavewise</button>
+      <p id="loginError" class="error"></p>
+    </form>
+    <form id="registerForm" class="hidden">
+      <label>I am a
+        <select id="regType"><option value="manufacturer">Manufacturer / Weaver producer group</option><option value="retailer">Retailer</option></select>
+      </label>
+      <label>Organisation name<input id="regOrg" required placeholder="e.g. Kaveri Weavers Cooperative"></label>
+      <label>Your full name<input id="regName" required placeholder="e.g. Arun Kaveri"></label>
+      <label>Email<input id="regEmail" type="email" required placeholder="you@example.com"></label>
+      <label>Password (8+ characters)<input id="regPassword" type="password" required></label>
+      <div class="row2">
+        <label>City<input id="regCity" placeholder="City"></label>
+        <label>State<input id="regState" placeholder="State"></label>
+      </div>
+      <label>GSTIN (optional)<input id="regGstin" placeholder="GSTIN"></label>
+      <button class="btn primary big" type="submit">Create manufacturer / retailer account</button>
+      <p id="regError" class="error"></p>
+      <p class="muted small">Retailers get consent controls for shared demand intelligence. Manufacturers get catalogue, production &amp; purchasing. Both get their own books, inventory and payroll.</p>
+    </form>
+    <details class="demo-details">
+      <summary>Demo accounts</summary>
+      <p class="muted small" style="margin:8px 0 0;text-align:center">Demo accounts sign in with the fixed default demo password and cannot manage user accounts.</p>
+      <div class="demo-btns" id="demoBtns"></div>
+    </details>
+    <p class="login-privacy-link"><button type="button" id="privacyLink" class="linklike">Privacy Policy</button></p>
+  </div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="modalWrap" class="hidden"><div id="modalCard"></div></div>
+<div id="sideBackdrop" class="hidden" aria-hidden="true"></div>
+<nav id="mobileNav" class="hidden" aria-label="Quick navigation"></nav>
+
+<div id="chatWidget" class="hidden" role="dialog" aria-label="Messages chat">
+  <div class="chat-head">
+    <button id="chatBackBtn" class="chat-icon-btn hidden" type="button" title="Back to conversations" aria-label="Back to conversations">←</button>
+    <div class="chat-title"><span id="chatTitleText">Messages</span><span id="chatUnread" class="count" style="display:none;background:#FFFFFF;color:#000000"></span></div>
+    <button id="chatMinBtn" class="chat-icon-btn" type="button" title="Minimise chat" aria-label="Minimise chat">–</button>
+    <button id="chatCloseBtn" class="chat-icon-btn" type="button" title="Close chat" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div id="chatListView">
+      <div id="chatThreadList"></div>
+      <button id="chatNewBtn" class="btn primary big" type="button">+ New message</button>
+    </div>
+    <div id="chatThreadView" class="hidden">
+      <div id="chatBubbles" class="msg-bubbles"></div>
+      <form id="chatReplyForm">
+        <textarea id="chatReplyBody" rows="2" required maxlength="2000" placeholder="Write a reply…"></textarea>
+        <button class="btn primary" type="submit">Send</button>
+      </form>
+    </div>
+    <form id="chatComposeForm" class="hidden">
+      <label>To<select id="chatRecipient" required><option value="">Choose organisation…</option></select></label>
+      <label>Subject<input id="chatSubject" placeholder="Subject (optional)"></label>
+      <label>Message<textarea id="chatComposeBody" rows="4" required maxlength="2000" placeholder="Write your message…"></textarea></label>
+      <div class="actions"><button class="btn primary" type="submit">Send</button>
+      <button class="btn" type="button" id="chatComposeCancel">Cancel</button></div>
+      <p class="error" id="chatError"></p>
+    </form>
+  </div>
+</div>
+
+<div id="fabWrap" class="hidden">
+  <div id="fabMenu" class="fab-menu hidden"></div>
+  <button id="helpFabBtn" class="chat-launcher help-launcher" type="button" title="Get Help — animated guide, quick answers and ask a question" aria-label="Get Help">?</button>
+  <button id="chatBtn" class="chat-launcher" type="button" title="Messages" aria-label="Open messages">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span id="chatLauncherBadge" class="count" style="display:none"></span>
+  </button>
+  <button id="fabBtn" class="fab-btn" type="button" title="New transaction" aria-label="New transaction">
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  </button>
+</div>
+
+<div id="paletteWrap" class="hidden" role="dialog" aria-modal="true" aria-label="Quick navigation">
+  <div id="paletteCard">
+    <div class="palette-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="paletteInput" type="text" placeholder="Jump to a module or action — try “pos”, “dead stock”, “payroll”…" autocomplete="off">
+      <kbd>ESC</kbd>
+    </div>
+    <div id="paletteList"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>Ctrl</kbd>+<kbd>K</kbd> toggle</span></div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+<script src="/js/views-core.js"></script>
+<script src="/js/views-erp.js"></script>
+</body>
+</html>

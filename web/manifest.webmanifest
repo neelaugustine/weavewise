@@ -1,0 +1,16 @@
+{
+  "name": "Weavewise Mobile",
+  "short_name": "Weavewise",
+  "description": "Textile Intelligence, MIS reports, ERP and Accounts — live from your Weavewise Host.",
+  "id": "weavewise-mobile",
+  "start_url": "/mobile.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

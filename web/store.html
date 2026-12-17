@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weavewise Online Store</title>
+<link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
+<style>
+  *{box-sizing:border-box}
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  body{margin:0;font-family:"Poppins","Segoe UI",system-ui,sans-serif;background:#F5F5F5;color:#000000}
+  header{padding:28px 24px 8px;text-align:center}
+  header img{width:64px;height:64px;border-radius:16px}
+  h1{margin:10px 0 4px;font-size:26px}
+  .sub{color:#737373}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:22px;max-width:1080px;margin:0 auto}
+  .card{background:#fff;border:1px solid #E5E5E5;border-radius:20px;overflow:hidden;box-shadow:0 6px 22px rgba(0,0,0,.08)}
+  .swatch{height:120px}
+  .body{padding:16px}
+  .code{font-weight:800;color:#000000}
+  .price{font-size:19px;font-weight:800;margin-top:6px}
+  .muted{color:#737373;font-size:13px}
+  .empty,.err{text-align:center;color:#737373;padding:44px 16px}
+  footer{text-align:center;color:#737373;font-size:12.5px;padding:0 20px 30px}
+</style>
+</head>
+<body>
+<header>
+  <img src="/icon.png" alt="Weavewise">
+  <h1 id="storeName">Weavewise Online Store</h1>
+  <p class="sub" id="storeSub">Handloom designs from participating weavers</p>
+</header>
+<div id="grid" class="grid"><div class="empty">Loading store…</div></div>
+<footer>Powered by <b>Weavewise</b> · Textile Intelligence &amp; Dead-Stock Elimination · Prices include GST where applicable. Visit the store to enquire or pre-order.</footer>
+<script>
+  const org = new URLSearchParams(location.search).get("org");
+  const grid = document.getElementById("grid");
+  const hex = (n) => {
+    const s = String(n || "").toLowerCase();
+    const map = { maroon: "#7F1D2D", ivory: "#EFE3C8", cream: "#F5ECD7", indigo: "#1E3A8A", navy: "#1E3A8A",
+      white: "#F8F6F0", mustard: "#D97706", sage: "#7D8C6F", teal: "#0F766E", sand: "#D6C49A", rose: "#D98A94" };
+    for (const k in map) if (s.includes(k)) return map[k];
+    let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 360;
+    return `hsl(${h},45%,45%)`;
+  };
+  (async () => {
+    if (!org) { grid.innerHTML = '<div class="err">No store specified. Ask the retailer for their store link.</div>'; return; }
+    try {
+      const r = await fetch("/api/store/" + encodeURIComponent(org));
+      if (!r.ok) throw new Error("Store not found");
+      const d = await r.json();
+      document.getElementById("storeName").textContent = d.store.name;
+      document.getElementById("storeSub").textContent =
+        [d.store.city, d.store.state].filter(Boolean).join(", ") + " · Handloom designs, made to order by participating weavers";
+      document.title = d.store.name + " — Weavewise Store";
+      grid.innerHTML = d.items.length ? d.items.map((i) => {
+        const c1 = hex((i.colors || [])[0] || "Teal"), c2 = hex((i.colors || [])[1] || (i.colors || [])[0]);
+        return `<div class="card">
+          <div class="swatch" style="background:repeating-linear-gradient(45deg,${c1} 0 14px,${c2} 14px 22px,${c1} 22px 30px)"></div>
+          <div class="body"><div class="code">${i.code}</div><b>${i.name}</b>
+          <div class="muted">${i.fabric} · ${i.weave} · ${(i.colors || []).join(" / ")}</div>
+          <div class="price">₹${Number(i.online_price).toLocaleString("en-IN")}</div></div></div>`;
+      }).join("") : '<div class="empty">This store has no online listings yet — check back soon.</div>';
+    } catch (e) {
+      grid.innerHTML = '<div class="err">Could not load this store. Please ask the retailer to re-share the link.</div>';
+    }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+# Weavewise — gitignore
+# Live data, backups and machine-local state must NEVER be committed.
+
+# --- Databases & runtime data (contains real business data) ---
+data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.wwbak
+*.wwbak.tmp
+
+# --- Build outputs / installers (ship as GitHub Release assets) ---
+installer/Output/
+dist/
+build/
+*.spec
+native-shell/bin/
+native-shell/obj/
+native-client/bin/
+native-client/obj/
+mobile-app/node_modules/
+mobile-app/android/app/build/
+mobile-app/android/.gradle/
+mobile-app/manual/
+
+# --- Mobile app (excluded from this repository by decision) ---
+mobile-app/
+*.apk
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# --- Local config / secrets (app token, host address) ---
+config.json
+
+# --- Dev harness pages (kept out of shipped web assets) ---
+web/__*.html
+
+# --- Editor / OS noise ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

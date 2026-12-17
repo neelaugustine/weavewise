@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Weavewise Mobile</title>
+<meta name="description" content="Textile Intelligence, MIS reports, ERP and Accounts — live from your Weavewise Host.">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Weavewise">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/css/mobile.css">
+</head>
+<body>
+<header class="m-head">
+  <img src="/icon.png" alt="Weavewise">
+  <div>
+    <div class="m-title">WEAVEWISE</div>
+    <div class="m-sub" id="headSub">Textile Intelligence · MIS · ERP · Accounts</div>
+  </div>
+  <div class="m-spacer"></div>
+  <button class="m-icon-btn" id="headRefresh" type="button" title="Refresh">↻</button>
+</header>
+
+<main id="view"><div class="card"><p class="muted">Loading…</p></div></main>
+
+<nav class="m-tabs" id="tabbar">
+  <button class="m-tab active" data-tab="intel" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="20" x2="5" y2="12"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="19" y1="20" x2="19" y2="9"/></svg>Intelligence
+  </button>
+  <button class="m-tab" data-tab="reports" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h16"/><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>Reports
+  </button>
+  <button class="m-tab" data-tab="erp" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>ERP
+  </button>
+  <button class="m-tab" data-tab="accounts" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Accounts
+  </button>
+  <button class="m-tab" data-tab="settings" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Account
+  </button>
+</nav>
+
+<div id="loginScreen" hidden>
+  <div class="login-wrap">
+    <div class="brand-mark"><img src="/icon.png" alt=""><div>
+      <div style="font-weight:800;font-size:19px">Weavewise</div>
+      <div class="muted small">Textile Intelligence &amp; ERP — mobile viewer</div></div>
+    </div>
+    <div class="notice blue">Connects to your office **Weavewise Host** over Wi-Fi. On the Host PC, the address is shown in its window under “Other PCs on your network open”. Tip: use the Host PC's <b>name</b> (e.g. <code>Neel-Laptop:8765</code>) instead of its IP — the name survives DHCP address changes.</div>
+    <form id="loginForm">
+      <label class="flabel" for="srvUrl">Host address (IP or PC name + port)</label>
+      <input type="text" id="srvUrl" inputmode="url" autocapitalize="none" autocomplete="off" placeholder="192.168.1.79:8765">
+      <label class="flabel" for="loginEmail">Email</label>
+      <input type="email" id="loginEmail" autocomplete="username" required>
+      <label class="flabel" for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" autocomplete="current-password" required>
+      <p class="err" id="loginError"></p>
+      <button class="btn primary block" type="submit" id="loginBtn">Connect &amp; sign in</button>
+    </form>
+    <p class="muted small" style="margin-top:14px">Same account as on the Host system. Retail prices, margins, customers and invoice details stay confidential — this app only ever receives what your role is allowed to see.</p>
+    <button class="btn block" id="installBtn" type="button" hidden>⬇ Install this app on your phone</button>
+  </div>
+</div>
+
+<script src="/js/mobile.js"></script>
+</body>
+</html>
